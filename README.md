@@ -4,6 +4,10 @@
 
 GitHub 儲存庫：[1142955-HW06-TicTacToe](https://github.com/congconglin47/1142955-HW06-TicTacToe)。
 
+遊戲網站：[立即遊玩](https://congconglin47.github.io/1142955-HW06-TicTacToe/)。
+
+![網站截圖](docs/gameplay.jpg)
+
 ## 執行方式
 
 直接以瀏覽器開啟 `index.html` 即可遊玩，不需要安裝套件或連線到後端。
@@ -71,4 +75,4 @@ SUBMISSION.txt      作業繳交格式
 4. 選擇 **main** 分支與 **/(root)** 目錄，按下 **Save**。
 5. 等待部署成功後，複製 Pages 顯示的網站網址，將網址及網站截圖放入繳交內容。
 
-本專案為靜態網站，GitHub Pages 不需要額外的建置步驟。儲存庫與正式網站網址待實際建立及部署後填入。
+本專案為靜態網站，GitHub Pages 不需要額外的建置步驟。目前已使用 `main` 分支的根目錄發布。
