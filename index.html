@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="1142955 程琮霖 HW06：挑戰電腦後手不敗的井字棋，支援落子動畫、悔棋與對局紀錄。">
+  <meta name="theme-color" content="#182c3b">
+  <title>1142955 HW06｜井字棋 Tic-Tac-Toe</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/engine.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#board">跳至棋盤</a>
+  <header class="header">
+    <a class="brand" href="./" aria-label="井字棋首頁">
+      <span class="brand-icon" aria-hidden="true">＃</span>
+      <span>井字棋<span class="brand-en">TIC TAC TOE</span></span>
+    </a>
+    <span class="assignment">1142955 <span>／</span> HW06</span>
+    <button id="sound-button" class="sound-button" type="button" aria-pressed="false" title="開啟音效">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="sound-waves" d="m16 9 5 6m0-6-5 6"/></svg>
+      <span id="sound-label">音效關閉</span>
+    </button>
+  </header>
+
+  <main class="game-layout">
+    <section class="intro" aria-labelledby="game-title">
+      <div class="eyebrow"><span class="tiny-cross" aria-hidden="true">✳</span> A LITTLE GAME. A BIG CHALLENGE.</div>
+      <h1 id="game-title">你的下一步，<br>我<span class="accent">接得住。</span></h1>
+      <p class="intro-copy">經典的九宮格，全新的小挑戰。<br>你先出招，試著讓這位不敗對手棋逢敵手。</p>
+      <div class="mode-label"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 6 3v5c0 4-6 7-6 7s-6-3-6-7V5l6-3Z"/><path d="m7 9 2 2 4-4"/></svg>不敗模式<span>電腦後手 · Minimax</span></div>
+
+      <div class="scoreboard" aria-label="累積戰績">
+        <div class="score-item"><span class="score-label"><span class="x-mini">×</span> 你</span><strong id="player-score">0</strong></div>
+        <div class="score-item"><span class="score-label">和局</span><strong id="draw-score">0</strong></div>
+        <div class="score-item"><span class="score-label"><span class="o-mini">○</span> 電腦</span><strong id="computer-score">0</strong></div>
+      </div>
+      <p class="score-note">戰績自動儲存於此瀏覽器<button id="reset-scores" type="button">重設</button></p>
+
+      <details class="rules">
+        <summary>怎麼玩？<span aria-hidden="true">＋</span></summary>
+        <div class="rules-copy">你是 <b class="text-x">X</b>，先選一格；電腦是 <b class="text-o">O</b>，隨後落子。橫、直或斜線連成三格就獲勝，填滿且無連線則為和局。電腦每步都選擇最佳解，你能逼和嗎？<br>可使用 Tab 選取格子，再按 Enter 或空白鍵落子。</div>
+      </details>
+    </section>
+
+    <section class="play-area" aria-label="井字棋對局">
+      <div class="board-heading"><div class="player-tag"><span class="text-x">×</span> 你先手</div><span id="move-counter">第 0 / 9 步</span><div class="player-tag">電腦後手 <span class="text-o">○</span></div></div>
+      <div class="board-shell">
+        <div class="turn-banner" id="turn-banner"><span class="turn-symbol" id="turn-symbol">×</span><div><h2 id="status-title" aria-live="polite">輪到你出招</h2><p id="status-description">選一個空格，開始這場對決。</p></div><span class="turn-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="board-wrap">
+          <div id="board" class="board" role="group" aria-label="井字棋棋盤，三列三行">
+            <button class="cell" type="button" data-index="0" aria-label="第 1 列第 1 行，空格"></button>
+            <button class="cell" type="button" data-index="1" aria-label="第 1 列第 2 行，空格"></button>
+            <button class="cell" type="button" data-index="2" aria-label="第 1 列第 3 行，空格"></button>
+            <button class="cell" type="button" data-index="3" aria-label="第 2 列第 1 行，空格"></button>
+            <button class="cell" type="button" data-index="4" aria-label="第 2 列第 2 行，空格"></button>
+            <button class="cell" type="button" data-index="5" aria-label="第 2 列第 3 行，空格"></button>
+            <button class="cell" type="button" data-index="6" aria-label="第 3 列第 1 行，空格"></button>
+            <button class="cell" type="button" data-index="7" aria-label="第 3 列第 2 行，空格"></button>
+            <button class="cell" type="button" data-index="8" aria-label="第 3 列第 3 行，空格"></button>
+          </div>
+          <svg id="win-overlay" class="win-overlay" viewBox="0 0 300 300" aria-hidden="true"><line id="win-line" x1="0" y1="0" x2="0" y2="0"/></svg>
+        </div>
+        <div class="board-controls"><button id="undo-button" class="button-secondary" type="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5 2 9l4 4M3 9h8a5 5 0 0 1 0 10" transform="translate(2 -3)"/></svg>悔一步</button><button id="new-game" class="button-primary" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 7A6.5 6.5 0 1 0 16 14M16.5 2v5h-5"/></svg><span id="new-game-label">重新開始</span></button></div>
+      </div>
+      <div class="history"><div class="history-heading"><span>本局足跡</span><span id="history-note">每一步，都算數。</span></div><ol id="move-history" aria-label="本局落子紀錄"><li class="history-empty">棋盤還很安靜，等你畫下第一個 X。</li></ol></div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>1142955 程琮霖 <span class="footer-divider">/</span> HW06</span><span>三格一線，無限可能。<span class="footer-marks" aria-hidden="true">× ○</span></span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">請啟用 JavaScript，才能開始井字棋遊戲。</p></noscript>
+</body>
+</html>
