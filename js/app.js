@@ -64,7 +64,7 @@
     if (!moves.length) {
       const empty = document.createElement('li');
       empty.className = 'history-empty';
-      empty.textContent = '棋盤還很安靜，等你畫下第一個 X。';
+      empty.textContent = '選一個空格，畫下第一個 X。';
       history.append(empty);
     } else moves.forEach(({ index, mark }, order) => {
       const entry = document.createElement('li');
@@ -73,7 +73,7 @@
       entry.setAttribute('aria-label', `第 ${order + 1} 步，${mark}，第 ${Math.floor(index / 3) + 1} 列第 ${index % 3 + 1} 行`);
       history.append(entry);
     });
-    $('history-note').textContent = moves.length ? '位置以「列,行」表示' : '每一步，都算數。';
+    $('history-note').textContent = moves.length ? '位置：列,行' : '還沒有落子';
   }
 
   function playTone(mark, ending = false) {
